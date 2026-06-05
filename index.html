@@ -1,0 +1,1831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GZAL • Luxury Perfumes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#111111',
+                        'dark-card': '#1a1a1a',
+                        'dark-border': '#333333',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&amp;family=Inter:wght@300;400;500;600&amp;display=swap');
+        
+        :root {
+            --primary: #222222;
+        }
+
+        /* Smooth transitions for theme switching */
+        html.dark body {
+            background-color: #111111;
+            color: #ffffff;
+        }
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        
+        .heading-font {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        .hero-slide {
+            transition: opacity 0.8s ease-in-out;
+        }
+
+        .product-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.2s ease;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -2px;
+            left: 0;
+            background-color: #222;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+
+        .luxury-btn {
+            transition: all 0.3s ease;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        
+        .luxury-btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            letter-spacing: -0.025em;
+        }
+
+        .perfume-bg {
+            background-image: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.25));
+        }
+
+        .product-image {
+            transition: transform 0.4s ease;
+        }
+        
+        .product-card:hover .product-image {
+            transform: scale(1.04);
+        }
+
+        .slider-container {
+            overflow: hidden;
+        }
+
+        .slide {
+            min-width: 100%;
+        }
+
+        .testimonial-slide {
+            transition: all 0.5s ease;
+        }
+
+        .wishlist-heart {
+            transition: all 0.2s ease;
+        }
+
+        .wishlist-heart.active {
+            color: #e11d48;
+            transform: scale(1.1);
+        }
+
+        .cart-drawer {
+            box-shadow: -10px 0 15px -3px rgb(0 0 0 / 0.1);
+        }
+
+        .nav-active {
+            color: #222;
+            font-weight: 600;
+        }
+
+        .perfume-card {
+            position: relative;
+        }
+
+        .perfume-card .overlay {
+            transition: opacity 0.3s ease;
+        }
+
+        .perfume-card:hover .overlay {
+            opacity: 1;
+        }
+
+        .instagram-img {
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+        }
+        
+        .instagram-img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.2);
+        }
+
+        .luxury-shadow {
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.05), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+        }
+
+        /* Dark mode overrides for non-tailwind components */
+        html.dark .product-card {
+            background-color: #1a1a1a;
+            border-color: #333333;
+        }
+
+        html.dark .luxury-shadow {
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.3), 0 4px 6px -4px rgb(0 0 0 / 0.3);
+        }
+
+        html.dark #product-modal > div,
+        html.dark #cart-drawer > div,
+        html.dark #wishlist-modal > div,
+        html.dark #search-modal > div,
+        html.dark #account-modal > div {
+            background-color: #1a1a1a;
+            color: #ffffff;
+            border-color: #333333;
+        }
+
+        html.dark .bg-[#faf8f4],
+        html.dark .bg-[#f8f5f0] {
+            background-color: #1a1a1a !important;
+        }
+
+        html.dark .border-t,
+        html.dark .border-b,
+        html.dark .border {
+            border-color: #333333 !important;
+        }
+
+        html.dark input,
+        html.dark select {
+            background-color: #222222 !important;
+            border-color: #444444 !important;
+            color: white !important;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fadeIn {
+            animation: fadeIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+    </style>
+</head>
+<body class="bg-white text-[#222222] overflow-x-hidden dark:bg-dark dark:text-white">
+    <!-- Announcement Bar -->
+    <div class="bg-[#f8f5f0] dark:bg-dark-card py-2 text-center text-sm font-medium tracking-wider border-b dark:border-dark-border">
+        <div class="max-w-screen-xl mx-auto px-4 flex items-center justify-center gap-x-2">
+            <i class="fas fa-truck text-[#666] dark:text-gray-400"></i>
+            <span class="font-semibold">Free Shipping &amp; Free Returns</span>
+            <span class="hidden md:inline text-[#888] dark:text-gray-500">on all orders over $50</span>
+        </div>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header class="bg-white dark:bg-dark border-b border-[#eee] dark:border-dark-border sticky top-0 z-50">
+        <div class="max-w-screen-2xl mx-auto">
+            <div class="flex items-center justify-between px-6 py-4">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="#" class="flex items-center">
+                        <img src="images/logo.png" alt="Axeo" class="h-20 w-auto dark:invert">
+                    </a>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-x-8 text-sm font-medium">
+                    <a href="#shop" class="nav-link text-[#444] hover:text-[#222] dark:text-gray-300 dark:hover:text-white">Shop</a>
+                    <a href="#collections" class="nav-link text-[#444] hover:text-[#222] dark:text-gray-300 dark:hover:text-white">Collections</a>
+                    <a href="#ingredients" class="nav-link text-[#444] hover:text-[#222] dark:text-gray-300 dark:hover:text-white">Ingredients</a>
+                    <a href="#about" class="nav-link text-[#444] hover:text-[#222] dark:text-gray-300 dark:hover:text-white">Our Story</a>
+                </nav>
+
+                <!-- Right side icons -->
+                <div class="flex items-center gap-x-1 md:gap-x-2">
+                    <!-- Theme Toggle -->
+                    <button onclick="toggleTheme()" 
+                            class="flex items-center justify-center w-10 h-10 text-[#555] hover:text-[#222] hover:bg-[#f8f5f0] dark:text-gray-400 dark:hover:text-white dark:hover:bg-dark-card rounded-full transition-colors"
+                            title="Toggle Theme">
+                        <i id="theme-icon" class="fas fa-moon text-lg"></i>
+                    </button>
+
+                    <!-- Search -->
+                    <div class="relative hidden md:block">
+                        <button onclick="showSearchModal()" 
+                                class="flex items-center justify-center w-10 h-10 text-[#555] hover:text-[#222] hover:bg-[#f8f5f0] dark:text-gray-400 dark:hover:text-white dark:hover:bg-dark-card rounded-full transition-colors">
+                            <i class="fas fa-search text-lg"></i>
+                        </button>
+                    </div>
+
+                    <!-- Account -->
+                    <button onclick="showAccountModal()"
+                            class="flex items-center justify-center w-10 h-10 text-[#555] hover:text-[#222] hover:bg-[#f8f5f0] dark:text-gray-400 dark:hover:text-white dark:hover:bg-dark-card rounded-full transition-colors">
+                        <i class="fas fa-user text-lg"></i>
+                    </button>
+
+                    <!-- Wishlist -->
+                    <button onclick="showWishlistModal()" 
+                            class="flex items-center justify-center w-10 h-10 text-[#555] hover:text-[#222] hover:bg-[#f8f5f0] dark:text-gray-400 dark:hover:text-white dark:hover:bg-dark-card rounded-full transition-colors relative">
+                        <i class="fas fa-heart text-lg"></i>
+                        <span id="wishlist-count" 
+                              class="absolute -top-0.5 -right-0.5 bg-rose-500 text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                    </button>
+
+                    <!-- Cart -->
+                    <button onclick="showCartDrawer()" 
+                            class="flex items-center justify-center w-10 h-10 text-[#555] hover:text-[#222] hover:bg-[#f8f5f0] dark:text-gray-400 dark:hover:text-white dark:hover:bg-dark-card rounded-full transition-colors relative">
+                        <i class="fas fa-shopping-bag text-lg"></i>
+                        <span id="cart-count" 
+                              class="absolute -top-0.5 -right-0.5 bg-[#222] dark:bg-rose-600 text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                    </button>
+
+                    <!-- Mobile Menu -->
+                    <button id="mobile-menu-btn"
+                            class="md:hidden flex items-center justify-center w-10 h-10 text-[#555] hover:text-[#222] dark:text-gray-400 dark:hover:text-white"
+                            onclick="toggleMobileMenu()">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden border-t bg-white dark:bg-dark dark:border-dark-border px-6 py-4">
+            <nav class="flex flex-col gap-y-3 text-sm font-medium">
+                <a href="#shop" class="py-1 text-[#444] dark:text-gray-300" onclick="toggleMobileMenu()">Shop</a>
+                <a href="#collections" class="py-1 text-[#444] dark:text-gray-300" onclick="toggleMobileMenu()">Collections</a>
+                <a href="#ingredients" class="py-1 text-[#444] dark:text-gray-300" onclick="toggleMobileMenu()">Ingredients</a>
+                <a href="#about" class="py-1 text-[#444] dark:text-gray-300" onclick="toggleMobileMenu()">Our Story</a>
+                <div class="pt-2 border-t dark:border-dark-border flex flex-wrap gap-4">
+                    <button onclick="showSearchModal(); toggleMobileMenu()" class="text-sm flex items-center gap-x-2 text-[#555] dark:text-gray-400">
+                        <i class="fas fa-search"></i> <span>Search</span>
+                    </button>
+                    <button onclick="showAccountModal(); toggleMobileMenu()" class="text-sm flex items-center gap-x-2 text-[#555] dark:text-gray-400">
+                        <i class="fas fa-user"></i> <span>Account</span>
+                    </button>
+                    <button onclick="toggleTheme()" class="text-sm flex items-center gap-x-2 text-[#555] dark:text-gray-400">
+                        <i class="fas fa-moon"></i> <span>Theme</span>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Slider -->
+    <div class="relative h-[620px] md:h-[680px] lg:h-[720px] overflow-hidden">
+        <div id="hero-slider" class="relative w-full h-full">
+            <!-- Slide 1 -->
+            <div class="slide absolute inset-0 bg-cover bg-center flex items-center" 
+                 style="background-image: url('images/hero1.jpg')">
+                <div class="perfume-bg absolute inset-0"></div>
+                <div class="relative z-10 max-w-screen-2xl mx-auto px-6 md:px-12">
+                    <div class="max-w-md">
+                        <div class="uppercase tracking-[3px] text-xs text-white/90 font-medium mb-3">Exclusively Available Online</div>
+                        <h1 class="text-5xl md:text-6xl lg:text-7xl leading-none font-semibold text-white heading-font tracking-tighter">Refreshing &amp; Clean<br>Spring Scents<br>are Here!</h1>
+                        <div class="mt-8 flex flex-wrap gap-3">
+                            <a href="#shop" 
+                               class="luxury-btn px-8 py-3.5 bg-white text-[#222] text-sm font-semibold rounded-full hover:bg-[#f8f5f0] inline-flex items-center justify-center">Shop Women</a>
+                            <a href="#shop" 
+                               class="luxury-btn px-8 py-3.5 border border-white/80 text-white text-sm font-semibold rounded-full hover:bg-white/10 inline-flex items-center justify-center">Shop Men</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 2 -->
+            <div class="slide absolute inset-0 bg-cover bg-center flex items-center opacity-0" 
+                 style="background-image: url('images/hero2.jpg')">
+                <div class="perfume-bg absolute inset-0"></div>
+                <div class="relative z-10 max-w-screen-2xl mx-auto px-6 md:px-12">
+                    <div class="max-w-md">
+                        <div class="uppercase tracking-[3px] text-xs text-white/90 font-medium mb-3">Premium Collection</div>
+                        <h1 class="text-5xl md:text-6xl lg:text-7xl leading-none font-semibold text-white heading-font tracking-tighter">Exclusive Top<br>Quality Unisex<br>Perfume</h1>
+                        <p class="mt-4 text-white/90 text-lg">Unisex Perfume Starting from $9.99</p>
+                        <div class="mt-8 flex flex-wrap gap-3">
+                            <a href="#shop" 
+                               class="luxury-btn px-8 py-3.5 bg-white text-[#222] text-sm font-semibold rounded-full hover:bg-[#f8f5f0]">Shop Women</a>
+                            <a href="#shop" 
+                               class="luxury-btn px-8 py-3.5 border border-white/80 text-white text-sm font-semibold rounded-full hover:bg-white/10">Shop Men</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 3 -->
+            <div class="slide absolute inset-0 bg-cover bg-center flex items-center opacity-0" 
+                 style="background-image: url('images/hero3.jpg')">
+                <div class="perfume-bg absolute inset-0"></div>
+                <div class="relative z-10 max-w-screen-2xl mx-auto px-6 md:px-12">
+                    <div class="max-w-md">
+                        <div class="uppercase tracking-[3px] text-xs text-white/90 font-medium mb-3">Signature Collection</div>
+                        <h1 class="text-5xl md:text-6xl lg:text-7xl leading-none font-semibold text-white heading-font tracking-tighter">Perfect Balance<br>of Passion &amp;<br>Smell</h1>
+                        <div class="mt-8 flex flex-wrap gap-3">
+                            <a href="#shop" 
+                               class="luxury-btn px-8 py-3.5 bg-white text-[#222] text-sm font-semibold rounded-full hover:bg-[#f8f5f0]">Shop Women</a>
+                            <a href="#shop" 
+                               class="luxury-btn px-8 py-3.5 border border-white/80 text-white text-sm font-semibold rounded-full hover:bg-white/10">Shop Men</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slider Controls -->
+        <div class="absolute bottom-8 right-8 flex items-center gap-x-3 z-20">
+            <button onclick="prevSlide()" 
+                    class="w-10 h-10 flex items-center justify-center border border-white/60 text-white hover:bg-white/10 rounded-full transition-colors">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button onclick="nextSlide()" 
+                    class="w-10 h-10 flex items-center justify-center border border-white/60 text-white hover:bg-white/10 rounded-full transition-colors">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+
+        <!-- Slide indicators -->
+        <div class="absolute bottom-8 left-1/2 flex -translate-x-1/2 gap-x-2 z-20">
+            <button onclick="goToSlide(0)" class="w-2 h-2 rounded-full bg-white transition-all slide-dot" data-slide="0"></button>
+            <button onclick="goToSlide(1)" class="w-2 h-2 rounded-full bg-white/50 hover:bg-white/80 transition-all slide-dot" data-slide="1"></button>
+            <button onclick="goToSlide(2)" class="w-2 h-2 rounded-full bg-white/50 hover:bg-white/80 transition-all slide-dot" data-slide="2"></button>
+        </div>
+    </div>
+
+    <!-- Collections Section -->
+    <div id="collections" class="max-w-screen-2xl mx-auto px-6 pt-16 pb-12">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <!-- Collection 1 -->
+            <a href="#shop" class="group block">
+                <div class="relative overflow-hidden rounded-3xl aspect-[4/3] shadow-sm">
+                    <img src="images/collection1.jpg" alt="Build Your Pack" 
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-b from-black/10 to-black/60"></div>
+                    <div class="absolute bottom-0 left-0 p-7 text-white">
+                        <div class="text-xs tracking-[2px] uppercase mb-1 opacity-90">Curated Sets</div>
+                        <h3 class="text-3xl font-semibold heading-font tracking-tighter">Build Your Pack</h3>
+                    </div>
+                </div>
+            </a>
+            
+            <!-- Collection 2 -->
+            <a href="#shop" class="group block">
+                <div class="relative overflow-hidden rounded-3xl aspect-[4/3] shadow-sm">
+                    <img src="images/collection2.jpg" alt="Men’s Fragrance" 
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-b from-black/10 to-black/60"></div>
+                    <div class="absolute bottom-0 left-0 p-7 text-white">
+                        <div class="text-xs tracking-[2px] uppercase mb-1 opacity-90">For Him</div>
+                        <h3 class="text-3xl font-semibold heading-font tracking-tighter">Men’s Fragrance</h3>
+                    </div>
+                </div>
+            </a>
+            
+            <!-- Collection 3 -->
+            <a href="#shop" class="group block">
+                <div class="relative overflow-hidden rounded-3xl aspect-[4/3] shadow-sm">
+                    <img src="images/collection3.jpg" alt="Women’s Fragrance" 
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-b from-black/10 to-black/60"></div>
+                    <div class="absolute bottom-0 left-0 p-7 text-white">
+                        <div class="text-xs tracking-[2px] uppercase mb-1 opacity-90">For Her</div>
+                        <h3 class="text-3xl font-semibold heading-font tracking-tighter">Women’s Fragrance</h3>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- Best Sellers -->
+    <div id="shop" class="bg-[#f8f5f0] dark:bg-dark-card py-14 border-b dark:border-dark-border">
+        <div class="max-w-screen-2xl mx-auto px-6">
+            <div class="flex items-end justify-between mb-8">
+                <div>
+                    <div class="uppercase tracking-[2.5px] text-xs font-semibold text-[#777] dark:text-gray-400">Discover</div>
+                    <h2 class="section-title text-4xl md:text-5xl font-semibold tracking-tighter dark:text-white">Shop Best Sellers</h2>
+                </div>
+                <a href="javascript:void(0)" onclick="renderProducts(products.length)" class="hidden md:flex items-center text-sm font-medium group dark:text-gray-300">
+                    View all products 
+                    <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                </a>
+            </div>
+
+            <div id="product-grid" class="grid grid-cols-2 md:grid-cols-4 gap-x-5 gap-y-10">
+                <!-- Products will be rendered here dynamically -->
+            </div>
+
+            <div id="view-all-container" class="mt-8 text-center md:hidden">
+                <a href="javascript:void(0)" onclick="renderProducts(products.length)" class="inline-flex items-center text-sm font-medium group dark:text-gray-300">
+                    View all products <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Our Services -->
+    <div id="about" class="max-w-screen-2xl mx-auto px-6 py-16">
+        <div class="text-center mb-10">
+            <div class="uppercase tracking-[3px] text-xs font-semibold text-[#777] mb-1">Why Axeo</div>
+            <h2 class="section-title text-4xl font-semibold tracking-tighter">Our Services</h2>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-10">
+            <div class="text-center">
+                <div class="mx-auto mb-4 flex justify-center">
+                    <img src="images/icon1.png" alt="Born in the USA" class="w-14 h-14 object-contain">
+                </div>
+                <h4 class="font-semibold mb-2">Born in the USA</h4>
+                <p class="text-sm text-[#666] leading-relaxed">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut posuere nibh augue, non cursus enim posuere vel.</p>
+            </div>
+            <div class="text-center">
+                <div class="mx-auto mb-4 flex justify-center">
+                    <img src="images/icon2.png" alt="Free Shipping &amp; Returns" class="w-14 h-14 object-contain">
+                </div>
+                <h4 class="font-semibold mb-2">Free Shipping &amp; Returns</h4>
+                <p class="text-sm text-[#666] leading-relaxed">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut posuere nibh augue, non cursus enim posuere vel.</p>
+            </div>
+            <div class="text-center">
+                <div class="mx-auto mb-4 flex justify-center">
+                    <img src="images/icon3.png" alt="10,000+ Reviews" class="w-14 h-14 object-contain">
+                </div>
+                <h4 class="font-semibold mb-2">10,000+ Reviews</h4>
+                <p class="text-sm text-[#666] leading-relaxed">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut posuere nibh augue, non cursus enim posuere vel.</p>
+            </div>
+            <div class="text-center">
+                <div class="mx-auto mb-4 flex justify-center">
+                    <img src="images/icon4.png" alt="Cruelty Free" class="w-14 h-14 object-contain">
+                </div>
+                <h4 class="font-semibold mb-2">Cruelty Free</h4>
+                <p class="text-sm text-[#666] leading-relaxed">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut posuere nibh augue, non cursus enim posuere vel.</p>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- Ingredients Section -->
+    <div id="ingredients" class="max-w-screen-2xl mx-auto px-6 py-16">
+        <div class="grid md:grid-cols-12 gap-x-8 gap-y-8 items-center">
+            <div class="md:col-span-5">
+                <div class="sticky top-6">
+                    <div class="uppercase tracking-[2.5px] text-xs font-semibold text-[#777]">Transparent &amp; Natural</div>
+                    <h2 class="section-title text-4xl md:text-5xl font-semibold tracking-tighter leading-none mt-2 mb-6">Ingredients You<br>Understand</h2>
+                    
+                    <div class="bg-[#f8f5f0] rounded-2xl p-6 text-sm">
+                        <p class="text-[#555]">If you subscribe to Axeo products, you can save up to 25% and get exclusive access to mini products!</p>
+                        <button onclick="subscribeNewsletter()" 
+                                class="mt-4 text-sm luxury-btn px-5 py-2 bg-white hover:bg-[#222] hover:text-white border border-[#222] rounded-full font-medium text-xs w-full md:w-auto">
+                            Subscribe now
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="md:col-span-7">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-8">
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-full bg-[#f0e9df] flex items-center justify-center text-xl">🌲</div>
+                        <div>
+                            <h4 class="font-semibold">Sandalwood</h4>
+                            <p class="text-sm text-[#666] mt-1">An alluring and sophisticated fragrance. Valued for its woody composition, it is evocative of the Orient and has an intensity that can be both exotic and comforting.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-full bg-[#f0e9df] flex items-center justify-center text-xl">🌿</div>
+                        <div>
+                            <h4 class="font-semibold">Lavender</h4>
+                            <p class="text-sm text-[#666] mt-1">In modern fragrance, lavender is lightly used in 'feminine' scents, although it turns up in plenty of 'shared' colognes and men's fragrances.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-full bg-[#f0e9df] flex items-center justify-center text-xl">🌱</div>
+                        <div>
+                            <h4 class="font-semibold">Rosemary</h4>
+                            <p class="text-sm text-[#666] mt-1">A woody evergreen, rosemary has super-fragrant needle-like leaves, and white, purple, blue or pink flowers, depending on the variety.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-full bg-[#f0e9df] flex items-center justify-center text-xl">🌸</div>
+                        <div>
+                            <h4 class="font-semibold">Jasmine</h4>
+                            <p class="text-sm text-[#666] mt-1">Jasmine and rose are the two 'foundation stones' of perfumery. Jasmine gives a richness and intensity to fragrances.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 sm:col-span-2">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-full bg-[#f0e9df] flex items-center justify-center text-xl">🍫</div>
+                        <div>
+                            <h4 class="font-semibold">Chocolate</h4>
+                            <p class="text-sm text-[#666] mt-1">Chocolate is real, it smells so fantastic that its taste cannot give me as much pleasure as I get from its aroma.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Instagram Feed -->
+    <div class="max-w-screen-2xl mx-auto px-6 pb-16">
+        <div class="flex items-center justify-between mb-7">
+            <div>
+                <div class="uppercase text-xs tracking-[2.5px] text-[#777] font-medium">Social</div>
+                <h2 class="section-title text-4xl tracking-tighter font-semibold">Follow us</h2>
+            </div>
+            <a href="https://www.instagram.com" target="_blank" class="text-sm font-medium flex items-center gap-x-2 group">
+                @axeofragrance <i class="fab fa-instagram ml-1 group-hover:scale-110 transition"></i>
+            </a>
+        </div>
+        
+        <div class="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-7 gap-3">
+            <a href="https://www.instagram.com" target="_blank" class="block overflow-hidden rounded-2xl aspect-square">
+                <img src="images/insta1.jpg" alt="Instagram post" class="w-full h-full object-cover instagram-img">
+            </a>
+            <a href="https://www.instagram.com" target="_blank" class="block overflow-hidden rounded-2xl aspect-square">
+                <img src="images/insta2.jpg" alt="Instagram post" class="w-full h-full object-cover instagram-img">
+            </a>
+            <a href="https://www.instagram.com" target="_blank" class="block overflow-hidden rounded-2xl aspect-square">
+                <img src="images/insta3.jpg" alt="Instagram post" class="w-full h-full object-cover instagram-img">
+            </a>
+            <a href="https://www.instagram.com" target="_blank" class="block overflow-hidden rounded-2xl aspect-square">
+                <img src="images/insta4.jpg" alt="Instagram post" class="w-full h-full object-cover instagram-img">
+            </a>
+            <a href="https://www.instagram.com" target="_blank" class="block overflow-hidden rounded-2xl aspect-square">
+                <img src="images/insta5.jpg" alt="Instagram post" class="w-full h-full object-cover instagram-img">
+            </a>
+            <a href="https://www.instagram.com" target="_blank" class="block overflow-hidden rounded-2xl aspect-square">
+                <img src="images/insta6.jpg" alt="Instagram post" class="w-full h-full object-cover instagram-img">
+            </a>
+            <a href="https://www.instagram.com" target="_blank" class="hidden xl:block block overflow-hidden rounded-2xl aspect-square">
+                <img src="images/insta7.jpg" alt="Instagram post" class="w-full h-full object-cover instagram-img">
+            </a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-[#f8f5f0] border-t border-[#e5e0d5]">
+        <div class="max-w-screen-2xl mx-auto px-6 py-12">
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-y-10">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <img src="images/logo.png" alt="Axeo" class="h-16">
+                    </div>
+                    <p class="text-xs text-[#666]">The fragrance of life</p>
+                </div>
+                
+                <div class="text-sm">
+                    <div class="font-semibold mb-3 tracking-wide">Shop</div>
+                    <div class="space-y-[5px] text-[#555] text-xs">
+                        <a href="#shop" class="block hover:text-[#222]">Best Sellers</a>
+                        <a href="#collections" class="block hover:text-[#222]">Women</a>
+                        <a href="#collections" class="block hover:text-[#222]">Men</a>
+                        <a href="#collections" class="block hover:text-[#222]">Unisex</a>
+                    </div>
+                </div>
+                
+                <div class="text-sm">
+                    <div class="font-semibold mb-3 tracking-wide">Explore</div>
+                    <div class="space-y-[5px] text-[#555] text-xs">
+                        <a href="#ingredients" class="block hover:text-[#222]">Ingredients</a>
+                        <a href="#about" class="block hover:text-[#222]">Our Story</a>
+                        <a href="#" class="block hover:text-[#222]">Journal</a>
+                        <a href="#" class="block hover:text-[#222]">Gift Cards</a>
+                    </div>
+                </div>
+                
+                <div class="text-sm">
+                    <div class="font-semibold mb-3 tracking-wide">Support</div>
+                    <div class="space-y-[5px] text-[#555] text-xs">
+                        <a href="#" class="block hover:text-[#222]">Contact Us</a>
+                        <a href="#" class="block hover:text-[#222]">Shipping</a>
+                        <a href="#" class="block hover:text-[#222]">Returns</a>
+                        <a href="#" class="block hover:text-[#222]">FAQ</a>
+                    </div>
+                </div>
+                
+                <div class="col-span-2 md:col-span-1">
+                    <div class="font-semibold mb-3 tracking-wide text-sm">Stay in touch</div>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email" 
+                               class="flex-1 text-xs bg-white border border-[#ddd] rounded-l-full px-4 py-2 text-sm focus:outline-none">
+                        <button onclick="subscribeNewsletter()" 
+                                class="bg-[#222] hover:bg-black text-white px-5 rounded-r-full text-xs font-semibold">Join</button>
+                    </div>
+                    <div class="mt-5 flex gap-x-4 text-lg text-[#555]">
+                        <a href="#" class="hover:text-[#222]"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="hover:text-[#222]"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="hover:text-[#222]"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-14 pt-7 border-t border-[#e5e0d5] flex flex-col md:flex-row justify-between items-center text-xs text-[#777]">
+                <div>© 2026 Axeo. All rights reserved. Not affiliated with the original theme.</div>
+                <div class="flex gap-x-5 mt-3 md:mt-0">
+                    <span>Privacy Policy</span>
+                    <span>Terms of Service</span>
+                    <span>Accessibility</span>
+                </div>
+                <div class="mt-3 md:mt-0 flex items-center gap-x-2 text-[10px]">
+                    <span>Powered by</span> 
+                    <span class="font-medium text-[#444]">Arena Demo</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Product Quick View Modal -->
+    <div id="product-modal" onclick="if (event.target.id === 'product-modal') hideProductModal()" 
+         class="hidden fixed inset-0 bg-black/60 z-[100] flex items-center justify-center p-4">
+        <div onclick="event.stopImmediatePropagation()" 
+             class="bg-white max-w-2xl w-full rounded-3xl overflow-hidden shadow-xl max-h-[92vh] flex flex-col">
+            
+            <div class="flex justify-between items-center px-6 py-4 border-b">
+                <div class="font-semibold text-lg">Product Details</div>
+                <button onclick="hideProductModal()" class="text-2xl leading-none text-[#888] hover:text-black">&times;</button>
+            </div>
+            
+            <div class="flex-1 overflow-auto p-6" id="product-modal-content">
+                <!-- Populated dynamically by JS -->
+            </div>
+            
+            <div class="px-6 py-4 border-t flex flex-col sm:flex-row items-center gap-3 bg-[#faf8f4]">
+                <button onclick="addCurrentProductToCart()" 
+                        class="w-full sm:flex-1 luxury-btn py-3.5 bg-white border border-[#222] text-[#222] hover:bg-[#f8f5f0] font-semibold rounded-full text-sm">
+                    Add to Cart
+                </button>
+                <button onclick="buyProductWhatsApp()" 
+                        class="w-full sm:flex-1 luxury-btn py-3.5 bg-[#25D366] hover:bg-[#128C7E] text-white font-semibold rounded-full text-sm flex items-center justify-center gap-2">
+                    <i class="fab fa-whatsapp text-lg"></i>
+                    Order on WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Drawer -->
+    <div id="cart-drawer" onclick="if (event.target.id === 'cart-drawer') hideCartDrawer()" 
+         class="hidden fixed inset-0 bg-black/60 z-[110] flex justify-end">
+        <div onclick="event.stopImmediatePropagation()" 
+             class="cart-drawer bg-white w-full max-w-md h-full flex flex-col">
+            
+            <div class="flex items-center justify-between px-6 py-5 border-b">
+                <div class="font-semibold text-xl">Your Cart</div>
+                <button onclick="hideCartDrawer()" class="text-2xl leading-none px-1 text-[#888]">&times;</button>
+            </div>
+            
+            <div class="flex-1 overflow-auto p-6" id="cart-items">
+                <!-- JS populated -->
+            </div>
+            
+            <div class="p-6 border-t bg-[#faf8f4]">
+                <div class="flex justify-between text-sm mb-1">
+                    <span class="text-[#666]">Subtotal</span>
+                    <span id="cart-subtotal" class="font-semibold">$0</span>
+                </div>
+                <div class="text-[10px] text-[#888] mb-4">Shipping calculated at checkout</div>
+                
+                <button onclick="proceedToCheckout()" 
+                        class="w-full luxury-btn py-3.5 bg-[#25D366] hover:bg-[#128C7E] transition-colors text-white rounded-full font-semibold text-sm mb-2 flex items-center justify-center gap-2">
+                    <i class="fab fa-whatsapp text-lg"></i>
+                    Checkout via WhatsApp
+                </button>
+                <button onclick="hideCartDrawer()" 
+                        class="w-full text-center text-xs font-medium py-2 text-[#555] hover:text-black">Continue Shopping</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wishlist Modal -->
+    <div id="wishlist-modal" onclick="if (event.target.id === 'wishlist-modal') hideWishlistModal()" 
+         class="hidden fixed inset-0 bg-black/60 z-[100] flex items-center justify-center p-4">
+        <div onclick="event.stopImmediatePropagation()" class="bg-white max-w-lg w-full rounded-3xl overflow-hidden shadow-2xl">
+            <div class="flex justify-between items-center px-6 py-4 border-b">
+                <div class="font-semibold">Wishlist <span id="wishlist-modal-count" class="text-sm text-[#888]"></span></div>
+                <button onclick="hideWishlistModal()" class="text-2xl leading-none text-[#888] hover:text-black">&times;</button>
+            </div>
+            
+            <div class="p-6 max-h-[60vh] overflow-auto" id="wishlist-items">
+                <!-- Populated by JS -->
+            </div>
+            
+            <div class="px-6 py-4 border-t bg-[#faf8f4] flex justify-end">
+                <button onclick="hideWishlistModal()" 
+                        class="px-6 py-2 text-sm font-medium">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search Modal -->
+    <div id="search-modal" onclick="if (event.target.id === 'search-modal') hideSearchModal()" 
+         class="hidden fixed inset-0 bg-black/60 z-[120] flex items-start justify-center pt-20 p-4">
+        <div onclick="event.stopImmediatePropagation()" class="bg-white max-w-lg w-full rounded-3xl shadow-xl overflow-hidden">
+            <div class="p-4">
+                <div class="relative">
+                    <input type="text" id="search-input" placeholder="Search perfumes..." 
+                           onkeyup="handleSearch(event)"
+                           class="w-full bg-[#f8f5f0] border border-[#e8e0d3] focus:border-[#222] outline-none pl-11 py-3 rounded-full text-sm placeholder:text-[#888]">
+                    <i class="fas fa-search absolute left-4 top-4 text-[#888]"></i>
+                </div>
+            </div>
+            <div id="search-results" class="p-2 max-h-80 overflow-auto border-t">
+                <!-- JS results -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Account Modal -->
+    <div id="account-modal" onclick="if (event.target.id === 'account-modal') hideAccountModal()" 
+         class="hidden fixed inset-0 bg-black/60 z-[100] flex items-center justify-center p-4">
+        <div onclick="event.stopImmediatePropagation()" class="bg-white max-w-sm w-full rounded-3xl p-7">
+            <div class="flex justify-between mb-5">
+                <div>
+                    <div class="font-semibold text-xl">Welcome back</div>
+                    <div class="text-xs text-[#777]">Sign in to your account</div>
+                </div>
+                <button onclick="hideAccountModal()" class="text-xl text-[#888]">&times;</button>
+            </div>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="text-xs font-medium text-[#666] block mb-1">Email</label>
+                    <input type="email" value="demo@axeo.com" class="w-full border border-[#ddd] rounded-xl px-4 py-2.5 text-sm">
+                </div>
+                <div>
+                    <label class="text-xs font-medium text-[#666] block mb-1">Password</label>
+                    <input type="password" value="demo123" class="w-full border border-[#ddd] rounded-xl px-4 py-2.5 text-sm">
+                </div>
+                
+                <button onclick="loginUser()" 
+                        class="w-full py-3 bg-[#222] text-white rounded-full text-sm font-semibold mt-1">Sign In</button>
+                
+                <div class="text-center text-xs">
+                    <a href="#" class="text-[#666]">Forgot password?</a>
+                </div>
+                
+                <div class="pt-3 border-t text-center">
+                    <div class="text-xs text-[#777]">Don't have an account? <a href="#" class="text-[#222] font-medium">Create one</a></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast notification -->
+    <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 bg-[#222] text-white px-5 py-2.5 rounded-full text-sm shadow-lg flex items-center gap-x-2 z-[200]">
+        <i class="fas fa-check-circle text-emerald-400"></i>
+        <span id="toast-message"></span>
+    </div>
+
+    <!-- Floating WhatsApp Button -->
+    <a id="whatsapp-floating-btn" href="https://wa.me/212675618295" target="_blank" 
+       class="fixed bottom-6 right-6 z-[90] bg-[#25D366] text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl hover:bg-[#128C7E] transition-all hover:scale-110 active:scale-95 group">
+        <i class="fab fa-whatsapp text-3xl"></i>
+        <span class="absolute right-16 bg-white text-[#222] text-xs font-bold px-3 py-1.5 rounded-lg shadow-md opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+            Chat with us
+        </span>
+    </a>
+
+    <script>
+        // Theme Toggle
+        function toggleTheme() {
+            const html = document.documentElement;
+            const icon = document.getElementById('theme-icon');
+            
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.classList.add('dark');
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        function initTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            const html = document.documentElement;
+            const icon = document.getElementById('theme-icon');
+            
+            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                html.classList.add('dark');
+                if (icon) {
+                    icon.classList.remove('fa-moon');
+                    icon.classList.add('fa-sun');
+                }
+            }
+        }
+
+        // Tailwind script
+        function initTailwind() {
+            document.documentElement.style.setProperty('--accent', '#222222');
+        }
+
+        // Hero Slider
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('#hero-slider .slide');
+        const dots = document.querySelectorAll('.slide-dot');
+        
+        function showSlide(n) {
+            slides.forEach((slide, i) => {
+                slide.style.opacity = (i === n) ? '1' : '0';
+                slide.style.zIndex = (i === n) ? '10' : '1';
+            });
+            
+            dots.forEach((dot, i) => {
+                if (i === n) {
+                    dot.classList.add('!bg-white');
+                    dot.classList.remove('bg-white/50');
+                } else {
+                    dot.classList.remove('!bg-white');
+                    dot.classList.add('bg-white/50');
+                }
+            });
+            
+            currentSlide = n;
+        }
+
+        function nextSlide() {
+            let next = currentSlide + 1;
+            if (next >= slides.length) next = 0;
+            showSlide(next);
+        }
+
+        function prevSlide() {
+            let prev = currentSlide - 1;
+            if (prev < 0) prev = slides.length - 1;
+            showSlide(prev);
+        }
+
+        function goToSlide(n) {
+            showSlide(n);
+        }
+
+        let slideInterval;
+        
+        function startSlider() {
+            slideInterval = setInterval(() => {
+                nextSlide();
+            }, 5200);
+        }
+
+        function resetSliderInterval() {
+            clearInterval(slideInterval);
+            startSlider();
+        }
+
+        // Initialize slider
+        function initSlider() {
+            if (slides.length > 0) {
+                showSlide(0);
+                startSlider();
+                
+                // Pause on hover
+                const hero = document.querySelector('#hero-slider').parentElement;
+                hero.addEventListener('mouseenter', () => clearInterval(slideInterval));
+                hero.addEventListener('mouseleave', startSlider);
+                
+                // Click dots
+                dots.forEach((dot, i) => {
+                    dot.addEventListener('click', () => {
+                        goToSlide(i);
+                        resetSliderInterval();
+                    });
+                });
+            }
+        }
+
+        // Products data
+        const products = [
+            {
+                id: 0,
+                name: "Silvia Dio",
+                price: 225,
+                image: "images/product1.jpg",
+                hoverImage: "images/product1-hover.jpg",
+                tagline: "Bottled Heaven",
+                description: "A fresh, aquatic and woody fragrance that captures the essence of summer.",
+                fullDesc: "Silvia Dio is an elegant blend of citrus, jasmine and sandalwood.",
+                category: "Women",
+                sizes: ["30ml - $125", "50ml - $225", "100ml - $350"]
+            },
+            {
+                id: 1,
+                name: "Jackseon",
+                price: 225,
+                image: "images/product2.jpg",
+                hoverImage: "images/product2-hover.jpg",
+                tagline: "Bottled Heaven",
+                description: "Bold and masculine fragrance for the confident gentleman.",
+                fullDesc: "Jackseon delivers a powerful combination of bergamot, cedarwood and vetiver.",
+                category: "Men",
+                sizes: ["30ml - $125", "50ml - $225", "100ml - $350"]
+            },
+            {
+                id: 2,
+                name: "Pareal Glo",
+                price: 225,
+                image: "images/product3.jpg",
+                hoverImage: "images/product3-hover.jpg",
+                tagline: "Bottled Heaven",
+                description: "Clean and uplifting scent perfect for daily wear.",
+                fullDesc: "Pareal Glo features fresh notes of lemon, rosemary and a hint of amber.",
+                category: "Unisex",
+                sizes: ["30ml - $125", "50ml - $225", "100ml - $350"]
+            },
+            {
+                id: 3,
+                name: "Carala Gio",
+                price: 225,
+                image: "images/product4.jpg",
+                hoverImage: "images/product4-hover.jpg",
+                tagline: "Bottled Heaven",
+                description: "Soft and romantic feminine fragrance evoking warmth and elegance.",
+                fullDesc: "Carala Gio is a delicate fusion of rose, peony, and vanilla.",
+                category: "Women",
+                sizes: ["30ml - $125", "50ml - $225", "100ml - $350"]
+            },
+            {
+                id: 4,
+                name: "Azure Breeze",
+                price: 185,
+                image: "images/product1.jpg",
+                hoverImage: "images/product1-hover.jpg",
+                tagline: "Sea Mist",
+                description: "The crisp scent of the ocean in a bottle.",
+                fullDesc: "Azure Breeze combines sea salt with sage for a refreshing daily fragrance.",
+                category: "Unisex",
+                sizes: ["30ml - $95", "50ml - $185", "100ml - $280"]
+            },
+            {
+                id: 5,
+                name: "Midnight Amber",
+                price: 245,
+                image: "images/product2.jpg",
+                hoverImage: "images/product2-hover.jpg",
+                tagline: "Dark Elegance",
+                description: "Deep, mysterious amber notes for the night.",
+                fullDesc: "A warm blend of oud, amber, and patchouli for sophisticated evenings.",
+                category: "Men",
+                sizes: ["30ml - $145", "50ml - $245", "100ml - $380"]
+            },
+            {
+                id: 6,
+                name: "Velvet Rose",
+                price: 210,
+                image: "images/product4.jpg",
+                hoverImage: "images/product4-hover.jpg",
+                tagline: "Floral Dream",
+                description: "A garden of roses captured at dawn.",
+                fullDesc: "Bulgarian rose and white musk create a timeless floral experience.",
+                category: "Women",
+                sizes: ["30ml - $110", "50ml - $210", "100ml - $320"]
+            },
+            {
+                id: 7,
+                name: "Cedar Soul",
+                price: 195,
+                image: "images/product2.jpg",
+                hoverImage: "images/product2-hover.jpg",
+                tagline: "Woody Spirit",
+                description: "The grounding scent of ancient forests.",
+                fullDesc: "Rich cedarwood combined with spicy black pepper and sandalwood.",
+                category: "Men",
+                sizes: ["30ml - $105", "50ml - $195", "100ml - $290"]
+            },
+            {
+                id: 8,
+                name: "Citrus Bloom",
+                price: 175,
+                image: "images/product3.jpg",
+                hoverImage: "images/product3-hover.jpg",
+                tagline: "Sunny Spark",
+                description: "A burst of sunshine and citrus energy.",
+                fullDesc: "Sicilian lemon, grapefruit, and a hint of mint for instant freshness.",
+                category: "Unisex",
+                sizes: ["30ml - $85", "50ml - $175", "100ml - $260"]
+            },
+            {
+                id: 9,
+                name: "Mystic Oud",
+                price: 320,
+                image: "images/product1.jpg",
+                hoverImage: "images/product1-hover.jpg",
+                tagline: "Royal Scent",
+                description: "The gold of perfumery in its purest form.",
+                fullDesc: "Rare agarwood blended with saffron and leather for a majestic aura.",
+                category: "Unisex",
+                sizes: ["30ml - $180", "50ml - $320", "100ml - $450"]
+            },
+            {
+                id: 10,
+                name: "Golden Nectar",
+                price: 230,
+                image: "images/product4.jpg",
+                hoverImage: "images/product4-hover.jpg",
+                tagline: "Sweet Aura",
+                description: "A honeyed blend of blossoms and vanilla.",
+                fullDesc: "Orange blossom, honey, and Madagascar vanilla for a sweet trail.",
+                category: "Women",
+                sizes: ["30ml - $125", "50ml - $230", "100ml - $340"]
+            },
+            {
+                id: 11,
+                name: "Silver Mountain",
+                price: 215,
+                image: "images/product3.jpg",
+                hoverImage: "images/product3-hover.jpg",
+                tagline: "Alpine Air",
+                description: "The coolness of mountain air and snow.",
+                fullDesc: "Green tea, blackcurrant, and musk for a clean, sharp fragrance.",
+                category: "Unisex",
+                sizes: ["30ml - $115", "50ml - $215", "100ml - $310"]
+            },
+            {
+                id: 12,
+                name: "Black Leather",
+                price: 205,
+                image: "images/product2.jpg",
+                hoverImage: "images/product2-hover.jpg",
+                tagline: "Urban Edge",
+                description: "Raw leather and smoky spices for the bold.",
+                fullDesc: "Tuscan leather, tobacco leaf, and spices for an assertive character.",
+                category: "Men",
+                sizes: ["30ml - $105", "50ml - $205", "100ml - $300"]
+            },
+            {
+                id: 13,
+                name: "White Musk",
+                price: 190,
+                image: "images/product4.jpg",
+                hoverImage: "images/product4-hover.jpg",
+                tagline: "Pure Comfort",
+                description: "A second-skin fragrance of pure musk.",
+                fullDesc: "A soft, powdery blend of white musk, lily, and iris.",
+                category: "Women",
+                sizes: ["30ml - $95", "50ml - $190", "100ml - $285"]
+            }
+        ];
+
+        // Products rendering
+        function renderProducts(limit = products.length) {
+            const grid = document.getElementById('product-grid');
+            if (!grid) return;
+            
+            grid.innerHTML = '';
+            const itemsToShow = products.slice(0, limit);
+            
+            itemsToShow.forEach((product, index) => {
+                const card = document.createElement('div');
+                card.className = "product-card bg-white dark:bg-dark-card rounded-3xl overflow-hidden luxury-shadow group animate-fadeIn border dark:border-dark-border";
+                card.innerHTML = `
+                    <div class="relative">
+                        <img id="img-product${product.id + 1}" src="${product.image}" alt="${product.name}" 
+                             class="w-full aspect-[4/3.2] object-cover cursor-pointer product-image"
+                             onclick="showProductModal(${product.id})">
+                        <div class="absolute top-4 right-4 flex flex-col gap-y-2">
+                            <button onclick="event.stopImmediatePropagation(); toggleWishlist(${product.id}, this)" 
+                                    class="wishlist-heart bg-white/95 dark:bg-dark-card/95 shadow p-2 rounded-full text-[#666] dark:text-gray-400 hover:text-rose-500 ${wishlist.includes(product.id) ? 'active' : ''}">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-5 pt-4">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <h3 class="font-semibold text-lg tracking-tight dark:text-white">${product.name}</h3>
+                                <p class="text-xs text-[#777] dark:text-gray-400 font-medium">${product.tagline}</p>
+                            </div>
+                            <div class="text-right">
+                                <div class="font-semibold text-lg dark:text-white">$${product.price}</div>
+                            </div>
+                        </div>
+                        <p class="mt-2 text-xs leading-snug text-[#555] dark:text-gray-300 line-clamp-2">${product.description}</p>
+                        
+                        <div class="mt-4 flex items-center gap-x-2">
+                            <button onclick="event.stopImmediatePropagation(); addToCart(${product.id})" 
+                                    class="flex-1 luxury-btn text-xs font-semibold py-2.5 border border-[#222] dark:border-gray-600 hover:bg-[#222] dark:hover:bg-white hover:text-white dark:hover:text-black rounded-full transition-all text-center">
+                                Add to Cart
+                            </button>
+                            <button onclick="event.stopImmediatePropagation(); showProductModal(${product.id})" 
+                                    class="flex-1 luxury-btn text-xs font-semibold py-2.5 bg-[#222] dark:bg-white text-white dark:text-black hover:bg-black dark:hover:bg-gray-200 rounded-full transition-all text-center">
+                                Select options
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+ 
+             // Re-initialize hovers for the new elements
+             initProductHovers();
+ 
+             // Hide the "View all" buttons if all products are shown
+            if (limit >= products.length) {
+                const viewAllDesktop = document.querySelector('a[onclick="renderProducts(products.length)"]');
+                const viewAllMobile = document.getElementById('view-all-container');
+                if (viewAllDesktop) viewAllDesktop.classList.add('hidden');
+                if (viewAllMobile) viewAllMobile.classList.add('hidden');
+            }
+        }
+
+        // State
+        const WHATSAPP_NUMBER = "212675618295"; // Updated WhatsApp number
+        let cart = [];
+        let wishlist = [];
+        let currentProductId = null;
+
+        // Load state from localStorage
+        function loadState() {
+            // Update floating WA button
+            const waBtn = document.getElementById('whatsapp-floating-btn');
+            if (waBtn) waBtn.href = `https://wa.me/${WHATSAPP_NUMBER}`;
+
+            const savedCart = localStorage.getItem('axeoCart');
+            if (savedCart) cart = JSON.parse(savedCart);
+            
+            const savedWishlist = localStorage.getItem('axeoWishlist');
+            if (savedWishlist) wishlist = JSON.parse(savedWishlist);
+            
+            updateCartCount();
+            updateWishlistCount();
+        }
+
+        function saveState() {
+            localStorage.setItem('axeoCart', JSON.stringify(cart));
+            localStorage.setItem('axeoWishlist', JSON.stringify(wishlist));
+        }
+
+        // Update counts
+        function updateCartCount() {
+            const countEl = document.getElementById('cart-count');
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            countEl.textContent = totalItems;
+        }
+
+        function updateWishlistCount() {
+            const countEl = document.getElementById('wishlist-count');
+            countEl.textContent = wishlist.length;
+        }
+
+        // Add to cart
+        function addToCart(productId, size = null) {
+            const product = products[productId];
+            const existing = cart.findIndex(item => item.id === productId);
+            
+            if (existing > -1) {
+                cart[existing].quantity += 1;
+            } else {
+                cart.push({
+                    ...product,
+                    quantity: 1,
+                    selectedSize: size || product.sizes[1] // default 50ml
+                });
+            }
+            
+            saveState();
+            updateCartCount();
+            
+            showToast(`${product.name} added to cart`);
+            
+            // Optional: open cart immediately
+            // setTimeout(() => showCartDrawer(), 1200);
+        }
+
+        function addCurrentProductToCart() {
+            if (currentProductId !== null) {
+                const modal = document.getElementById('product-modal');
+                // Get selected size if any
+                const sizeSelect = modal.querySelector('select');
+                let size = sizeSelect ? sizeSelect.value : null;
+                addToCart(currentProductId, size);
+                hideProductModal();
+            }
+        }
+
+        function buyProductWhatsApp() {
+            if (currentProductId !== null) {
+                const product = products[currentProductId];
+                const modal = document.getElementById('product-modal');
+                const sizeSelect = modal.querySelector('select');
+                let size = sizeSelect ? sizeSelect.value : "50ml";
+                
+                let message = `Hello! I'd like to order this product directly:\n\n`;
+                message += `*Product:* ${product.name}\n`;
+                message += `*Size:* ${size}\n`;
+                message += `*Price:* $${product.price}\n\n`;
+                message += `Is this available?`;
+                
+                const encodedMessage = encodeURIComponent(message);
+                const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
+                
+                // Open WhatsApp immediately
+                window.open(whatsappUrl, '_blank');
+                
+                hideProductModal();
+                showToast("Opening WhatsApp...");
+            }
+        }
+
+        // Cart drawer
+        function showCartDrawer() {
+            const drawer = document.getElementById('cart-drawer');
+            const itemsContainer = document.getElementById('cart-items');
+            const subtotalEl = document.getElementById('cart-subtotal');
+            
+            itemsContainer.innerHTML = '';
+            
+            if (cart.length === 0) {
+                itemsContainer.innerHTML = `
+                    <div class="text-center py-12">
+                        <i class="fas fa-shopping-bag text-4xl text-[#ccc] mb-4"></i>
+                        <div class="font-medium">Your cart is empty</div>
+                        <button onclick="hideCartDrawer()" class="mt-5 text-xs px-6 py-2 border border-[#ddd] rounded-full hover:bg-[#f8f5f0]">Start shopping</button>
+                    </div>
+                `;
+                subtotalEl.textContent = '$0';
+            } else {
+                let subtotal = 0;
+                
+                cart.forEach((item, index) => {
+                    const itemTotal = item.price * item.quantity;
+                    subtotal += itemTotal;
+                    
+                    const div = document.createElement('div');
+                    div.className = `flex gap-4 mb-6 pb-6 ${index < cart.length - 1 ? 'border-b' : ''}`;
+                    div.innerHTML = `
+                        <div class="w-16 h-16 flex-shrink-0 rounded-xl overflow-hidden border">
+                            <img src="${item.image}" class="w-full h-full object-cover" alt="${item.name}">
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex justify-between">
+                                <div>
+                                    <div class="font-medium">${item.name}</div>
+                                    <div class="text-xs text-[#888]">${item.selectedSize || '50ml'}</div>
+                                </div>
+                                <div class="text-right font-medium">$${itemTotal}</div>
+                            </div>
+                            
+                            <div class="mt-3 flex items-center justify-between">
+                                <div class="flex items-center border rounded-full">
+                                    <button onclick="changeCartQuantity(${index}, -1)" class="w-7 h-7 flex items-center justify-center text-lg leading-none hover:bg-[#f1f1f1] rounded-l-full">-</button>
+                                    <span class="px-3 text-sm font-medium">${item.quantity}</span>
+                                    <button onclick="changeCartQuantity(${index}, 1)" class="w-7 h-7 flex items-center justify-center text-lg leading-none hover:bg-[#f1f1f1] rounded-r-full">+</button>
+                                </div>
+                                
+                                <button onclick="removeFromCart(${index})" class="text-xs text-rose-500 hover:text-rose-600 flex items-center gap-1">
+                                    <i class="fas fa-trash-alt"></i> <span class="hidden sm:inline">Remove</span>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    itemsContainer.appendChild(div);
+                });
+                
+                subtotalEl.textContent = `$${subtotal}`;
+            }
+            
+            drawer.classList.remove('hidden');
+            drawer.classList.add('flex');
+        }
+
+        function hideCartDrawer() {
+            const drawer = document.getElementById('cart-drawer');
+            drawer.classList.remove('flex');
+            drawer.classList.add('hidden');
+        }
+
+        function changeCartQuantity(index, delta) {
+            cart[index].quantity += delta;
+            if (cart[index].quantity < 1) cart[index].quantity = 1;
+            
+            saveState();
+            updateCartCount();
+            showCartDrawer(); // refresh
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            saveState();
+            updateCartCount();
+            showCartDrawer();
+        }
+
+        function proceedToCheckout() {
+            if (cart.length === 0) {
+                showToast("Your cart is empty");
+                return;
+            }
+
+            let message = "🛍️ *New Order from Axeo Website*\n\n";
+            let total = 0;
+            
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                message += `*${index + 1}. ${item.name}*\n`;
+                message += `   Size: ${item.selectedSize || '50ml'}\n`;
+                message += `   Qty: ${item.quantity}\n`;
+                message += `   Price: $${itemTotal}\n\n`;
+            });
+            
+            message += `--------------------------\n`;
+            message += `💰 *Total Amount: $${total}*\n\n`;
+            message += `Please let me know the next steps for payment and delivery!`;
+            
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
+            
+            // Open WhatsApp immediately
+            window.open(whatsappUrl, '_blank');
+            
+            // Optional: Hide cart and clear it for demo
+            hideCartDrawer();
+            cart = [];
+            saveState();
+            updateCartCount();
+            showToast("Order sent to WhatsApp!");
+        }
+
+        // Wishlist functions
+        function toggleWishlist(productId, buttonElement) {
+            const index = wishlist.indexOf(productId);
+            
+            if (index > -1) {
+                wishlist.splice(index, 1);
+                if (buttonElement) buttonElement.classList.remove('active');
+            } else {
+                wishlist.push(productId);
+                if (buttonElement) buttonElement.classList.add('active');
+            }
+            
+            saveState();
+            updateWishlistCount();
+            
+            // Update all hearts
+            updateAllWishlistHearts();
+        }
+
+        function updateAllWishlistHearts() {
+            products.forEach((prod, idx) => {
+                const img = document.getElementById(`img-product${idx + 1}`);
+                if (!img) return;
+                
+                const card = img.closest('.product-card');
+                if (!card) return;
+                
+                const heartBtn = card.querySelector('.wishlist-heart');
+                if (heartBtn) {
+                    if (wishlist.includes(idx)) {
+                        heartBtn.classList.add('active');
+                    } else {
+                        heartBtn.classList.remove('active');
+                    }
+                }
+            });
+        }
+
+        function showWishlistModal() {
+            const modal = document.getElementById('wishlist-modal');
+            const container = document.getElementById('wishlist-items');
+            const countEl = document.getElementById('wishlist-modal-count');
+            
+            container.innerHTML = '';
+            countEl.textContent = `(${wishlist.length})`;
+            
+            if (wishlist.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-10">
+                        <i class="fas fa-heart text-4xl text-rose-200 mb-3"></i>
+                        <p class="text-sm">Your wishlist is empty</p>
+                    </div>
+                `;
+            } else {
+                wishlist.forEach((prodId, idx) => {
+                    const product = products[prodId];
+                    const div = document.createElement('div');
+                    div.className = `flex gap-4 mb-5 pb-5 ${idx < wishlist.length - 1 ? 'border-b' : ''}`;
+                    div.innerHTML = `
+                        <div class="w-20 h-20 rounded-2xl overflow-hidden flex-shrink-0 border">
+                            <img src="${product.image}" class="w-full h-full object-cover" alt="${product.name}">
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex justify-between">
+                                <div>
+                                    <div class="font-semibold">${product.name}</div>
+                                    <div class="text-xs text-[#888]">${product.tagline}</div>
+                                </div>
+                                <div class="font-medium text-right">$${product.price}</div>
+                            </div>
+                            
+                            <div class="mt-2 flex gap-2">
+                                <button onclick="addToCartFromWishlist(${prodId}, ${idx});" class="text-xs px-3 py-1.5 bg-[#222] text-white rounded-full hover:bg-black transition text-center flex-1">Add to cart</button>
+                                <button onclick="removeFromWishlist(${idx});" class="text-xs px-3 py-1.5 border border-[#ddd] hover:bg-rose-50 text-rose-500 rounded-full flex-1">Remove</button>
+                            </div>
+                        </div>
+                    `;
+                    container.appendChild(div);
+                });
+            }
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function hideWishlistModal() {
+            const modal = document.getElementById('wishlist-modal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }
+
+        function addToCartFromWishlist(prodId, wishlistIndex) {
+            addToCart(prodId);
+            // optionally remove from wishlist
+            wishlist.splice(wishlistIndex, 1);
+            saveState();
+            updateWishlistCount();
+            
+            const container = document.getElementById('wishlist-items');
+            showWishlistModal(); // refresh
+        }
+
+        function removeFromWishlist(index) {
+            wishlist.splice(index, 1);
+            saveState();
+            updateWishlistCount();
+            showWishlistModal();
+            updateAllWishlistHearts();
+        }
+
+        // Product modal
+        function showProductModal(productId) {
+            currentProductId = productId;
+            const product = products[productId];
+            const modal = document.getElementById('product-modal');
+            const content = document.getElementById('product-modal-content');
+            
+            content.innerHTML = `
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <div class="rounded-2xl overflow-hidden border aspect-square relative">
+                            <img src="${product.image}" id="modal-product-image" class="w-full h-full object-cover" alt="${product.name}">
+                            <div class="absolute top-4 right-4">
+                                <button onclick="toggleWishlist(${productId}, this)" class="wishlist-heart bg-white shadow p-2.5 rounded-full text-xl ${wishlist.includes(productId) ? 'active text-rose-500' : 'text-[#666]'}">
+                                    <i class="fas fa-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-2 mt-3">
+                            <div onclick="document.getElementById('modal-product-image').src='${product.image}'" class="cursor-pointer w-14 h-14 border rounded-xl overflow-hidden ring-1 ring-transparent hover:ring-[#222]">
+                                <img src="${product.image}" class="w-full h-full object-cover">
+                            </div>
+                            <div onclick="document.getElementById('modal-product-image').src='${product.hoverImage}'" class="cursor-pointer w-14 h-14 border rounded-xl overflow-hidden ring-1 ring-transparent hover:ring-[#222]">
+                                <img src="${product.hoverImage}" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="pt-1">
+                        <div>
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <span class="uppercase text-xs tracking-widest text-[#888]">${product.category} • ${product.tagline}</span>
+                                    <h3 class="text-3xl font-semibold tracking-tight mt-1">${product.name}</h3>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-3xl font-semibold">$${product.price}</div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-3">
+                                <p class="text-sm text-[#555]">${product.fullDesc}</p>
+                            </div>
+                            
+                            <div class="mt-6">
+                                <div class="text-xs font-semibold tracking-wider text-[#777] mb-1.5">CHOOSE SIZE</div>
+                                <select class="w-full border border-[#ddd] rounded-2xl px-4 py-[13px] text-sm focus:outline-none focus:border-[#222]">
+                                    ${product.sizes.map(size => `<option value="${size}">${size}</option>`).join('')}
+                                </select>
+                            </div>
+                            
+                            <div class="mt-6 text-xs">
+                                <div class="flex items-center gap-x-2 text-[#666]">
+                                    <i class="fas fa-truck"></i> 
+                                    <span>Free shipping on orders over $150</span>
+                                </div>
+                                <div class="flex items-center gap-x-2 mt-1 text-[#666]">
+                                    <i class="fas fa-undo"></i> 
+                                    <span>30 day returns</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function hideProductModal() {
+            const modal = document.getElementById('product-modal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+            currentProductId = null;
+        }
+
+        // Search
+        function showSearchModal() {
+            const modal = document.getElementById('search-modal');
+            const input = document.getElementById('search-input');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => input.focus(), 100);
+            
+            // Initial empty results
+            document.getElementById('search-results').innerHTML = `
+                <div class="px-4 py-3 text-xs text-[#888]">Popular: Silvia Dio, Jackseon, Unisex Collection</div>
+            `;
+        }
+
+        function hideSearchModal() {
+            const modal = document.getElementById('search-modal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }
+
+        function handleSearch(e) {
+            const query = e.target.value.toLowerCase().trim();
+            const resultsContainer = document.getElementById('search-results');
+            
+            if (!query) {
+                resultsContainer.innerHTML = `<div class="px-4 py-3 text-xs text-[#888]">Popular: Silvia Dio, Jackseon, Unisex Collection</div>`;
+                return;
+            }
+            
+            const matches = products.filter(p => 
+                p.name.toLowerCase().includes(query) || 
+                p.category.toLowerCase().includes(query) || 
+                p.description.toLowerCase().includes(query)
+            );
+            
+            if (matches.length === 0) {
+                resultsContainer.innerHTML = `<div class="px-4 py-3 text-sm text-[#888]">No results found for "${query}"</div>`;
+                return;
+            }
+            
+            resultsContainer.innerHTML = matches.map(prod => `
+                <div onclick="selectSearchResult(${prod.id}); hideSearchModal();" class="flex gap-3 items-center px-4 py-3 hover:bg-[#f8f5f0] rounded-2xl cursor-pointer">
+                    <img src="${prod.image}" class="w-11 h-11 object-cover rounded-xl flex-shrink-0">
+                    <div class="min-w-0 flex-1">
+                        <div class="font-medium">${prod.name}</div>
+                        <div class="text-xs text-[#777]">${prod.category} • $${prod.price}</div>
+                    </div>
+                    <div>
+                        <button class="text-xs px-3 py-1 border rounded-full hover:bg-white">View</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function selectSearchResult(productId) {
+            hideSearchModal();
+            setTimeout(() => {
+                showProductModal(productId);
+            }, 250);
+        }
+
+        // Account
+        function showAccountModal() {
+            const modal = document.getElementById('account-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function hideAccountModal() {
+            const modal = document.getElementById('account-modal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }
+
+        function loginUser() {
+            hideAccountModal();
+            showToast("Welcome back! You're now signed in.");
+            
+            // Simulate logged in state
+            setTimeout(() => {
+                const accountBtn = document.querySelector('button[onclick="showAccountModal()"]');
+                if (accountBtn) {
+                    accountBtn.innerHTML = `<i class="fas fa-user-check text-lg"></i>`;
+                }
+            }, 800);
+        }
+
+        // Newsletter / Subscribe
+        function subscribeNewsletter() {
+            showToast("Thank you! You've been subscribed to our newsletter.");
+            
+            // Could show a nice modal but toast is fine
+        }
+
+        // Toast
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-message');
+            
+            msgEl.textContent = message;
+            toast.classList.remove('hidden');
+            toast.style.display = 'flex';
+            
+            setTimeout(() => {
+                toast.style.transition = 'all 0.3s';
+                toast.style.opacity = '0';
+                
+                setTimeout(() => {
+                    toast.style.opacity = '1';
+                    toast.style.transition = '';
+                    toast.classList.add('hidden');
+                    toast.style.display = '';
+                }, 300);
+            }, 2700);
+        }
+
+
+
+        // Mobile menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const btn = document.getElementById('mobile-menu-btn');
+            
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                btn.innerHTML = `<i class="fas fa-times text-xl"></i>`;
+            } else {
+                menu.classList.add('hidden');
+                btn.innerHTML = `<i class="fas fa-bars text-xl"></i>`;
+            }
+        }
+
+        // Product hover image swap (desktop)
+        function initProductHovers() {
+            products.forEach((prod, index) => {
+                const img = document.getElementById(`img-product${index + 1}`);
+                if (!img) return;
+                
+                const originalSrc = prod.image;
+                const hoverSrc = prod.hoverImage;
+                
+                img.addEventListener('mouseenter', () => {
+                    img.src = hoverSrc;
+                });
+                
+                img.addEventListener('mouseleave', () => {
+                    img.src = originalSrc;
+                });
+                
+                // Also for touch devices
+                img.addEventListener('touchstart', () => {
+                    if (img.src.includes(prod.image)) {
+                        img.src = hoverSrc;
+                    } else {
+                        img.src = originalSrc;
+                    }
+                });
+            });
+        }
+
+        // Initialize wishlist hearts on load
+        function initWishlistHearts() {
+            products.forEach((prod, idx) => {
+                const img = document.getElementById(`img-product${idx + 1}`);
+                if (!img) return;
+                
+                const card = img.closest('.product-card');
+                if (!card) return;
+                
+                const heartBtn = card.querySelector('.wishlist-heart');
+                if (heartBtn && wishlist.includes(idx)) {
+                    heartBtn.classList.add('active');
+                }
+                
+                // Make sure click works
+                heartBtn.onclick = (e) => {
+                    e.stopImmediatePropagation();
+                    toggleWishlist(idx, heartBtn);
+                };
+            });
+        }
+
+        // Keyboard support
+        function initKeyboard() {
+            document.addEventListener('keydown', function(e) {
+                if (e.key === "Escape") {
+                    const modals = document.querySelectorAll('.fixed');
+                    for (let i = modals.length - 1; i >= 0; i--) {
+                        if (!modals[i].classList.contains('hidden')) {
+                            modals[i].classList.add('hidden');
+                            modals[i].classList.remove('flex');
+                            break;
+                        }
+                    }
+                }
+                
+                if (e.key === "/" && document.activeElement.tagName === "BODY") {
+                    e.preventDefault();
+                    showSearchModal();
+                }
+            });
+            
+            // Hint
+            console.log('%c[Axeo] Press "/" to open search', 'color:#888');
+        }
+
+        // Main init
+        function initializeSite() {
+            initTheme();
+            initTailwind();
+            loadState();
+            
+            // Hero slider
+            initSlider();
+            
+            // Initial products render
+            renderProducts(4);
+            
+            // Products hover
+            initProductHovers();
+            
+            // Initial wishlist state
+            initWishlistHearts();
+            
+            // Keyboard shortcuts
+            initKeyboard();
+            
+            // Random demo: add one item to wishlist for visual appeal
+            if (wishlist.length === 0) {
+                wishlist.push(0); // Silvia Dio
+                updateWishlistCount();
+                saveState();
+                setTimeout(() => {
+                    const heart = document.querySelector('#img-product1').closest('.product-card').querySelector('.wishlist-heart');
+                    if (heart) heart.classList.add('active');
+                }, 1200);
+            }
+            
+            // Demo: show a toast on first visit
+            if (!localStorage.getItem('axeoVisited')) {
+                setTimeout(() => {
+                    // showToast("Welcome to Axeo! Explore our luxury fragrances.");
+                    localStorage.setItem('axeoVisited', 'true');
+                }, 5000);
+            }
+            
+            // Make collection images clickable with nice effect (already are)
+            
+            // Bonus: Add some fake reviews count or something
+            console.log('%c[Axeo Demo] Website initialized successfully. Similar to the original Axeo Shopify theme.', 'color:#666; font-size: 9px');
+            
+            // Accessibility: aria labels etc already mostly done
+        }
+
+        // Boot the site
+        document.addEventListener('DOMContentLoaded', initializeSite);
+        
+        // Expose some functions for debugging if needed
+        window.AxeoDemo = { addToCart, showProductModal, showCartDrawer };
+    </script>
+</body>
+</html>
